@@ -31,10 +31,10 @@ autocmd("FileType", {
 })
 
 -- Highlight when yanking text
-autocmd("TextYankPost", {
+autocmd({ "TextYankPost", "TextPutPost" }, {
   group = augroup("highlight-yank"),
   callback = function()
-    vim.hl.on_yank({ timeout = 250 })
+    vim.hl.hl_op()
   end,
 })
 
