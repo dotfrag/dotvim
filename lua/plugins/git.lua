@@ -41,8 +41,9 @@ require("gitsigns").setup({
     -- stylua: ignore start
 
     -- Navigation
-    map("n", "]C", function() gs.nav_hunk("last") end, "Last Hunk")
-    map("n", "[C", function() gs.nav_hunk("first") end, "First Hunk")
+    -- FIXME: disabled to prevent multicursor Q mapping conflict
+    -- map("n", "]C", function() gs.nav_hunk("last") end, "Last Hunk")
+    -- map("n", "[C", function() gs.nav_hunk("first") end, "First Hunk")
     map("n", "]h", function() gs.nav_hunk("next") end, "Next Hunk")
     map("n", "[h", function() gs.nav_hunk("prev") end, "Prev Hunk")
     map("n", "]H", function() gs.nav_hunk("last") end, "Last Hunk")

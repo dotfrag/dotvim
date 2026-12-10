@@ -41,12 +41,13 @@ end
 
 -- -------------------------------------------------------------------- recorder
 ---@diagnostic disable-next-line: missing-fields
-require("recorder").setup({
-  ---@diagnostic disable-next-line: missing-fields
-  mapping = {
-    addBreakPoint = "||",
-  },
-})
+-- FIXME: disabled to prevent multicursor Q mapping conflict
+-- require("recorder").setup({
+--   ---@diagnostic disable-next-line: missing-fields
+--   mapping = {
+--     addBreakPoint = "||",
+--   },
+-- })
 
 -- -------------------------------------------------------------- rip-substitute
 require("rip-substitute").setup()
