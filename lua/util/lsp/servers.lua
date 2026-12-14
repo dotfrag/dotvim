@@ -175,4 +175,6 @@ return {
   just = {},
 
   systemd_lsp = {},
+
+  lemminx = {},
 }
