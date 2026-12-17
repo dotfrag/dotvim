@@ -15,7 +15,7 @@ map("n", "<leader>W", "<cmd>noautocmd w<cr>", { desc = "Save Without Formatting"
 -- map({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>")
 
 -- Clear search on escape
--- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua#L51-L65
+-- https://github.com/LazyVim/LazyVim/blob/b906ef2f02dcafd98515dbf19b57ed88d7fd777a/lua/lazyvim/config/keymaps.lua#L51-L65
 local esc_timer = assert(vim.uv.new_timer())
 map({ "i", "n", "s" }, "<esc>", function()
   if vim.fn.mode() == "n" then

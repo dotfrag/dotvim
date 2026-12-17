@@ -41,7 +41,7 @@ end
 
 -- -------------------------------------------------------------------- recorder
 ---@diagnostic disable-next-line: missing-fields
--- FIXME: disabled to prevent multicursor Q mapping conflict
+-- FIXME: disabled to prevent multicursor mapping conflict
 -- require("recorder").setup({
 --   ---@diagnostic disable-next-line: missing-fields
 --   mapping = {
