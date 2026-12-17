@@ -11,8 +11,24 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map("n", "<leader>W", "<cmd>noautocmd w<cr>", { desc = "Save Without Formatting" })
 
 -- Clear search with <esc>
-map("n", "<esc>", "<cmd>noh<cr>")
+-- map("n", "<esc>", "<cmd>noh<cr>")
 -- map({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>")
+
+-- Clear search on escape
+-- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua#L51-L65
+local esc_timer = assert(vim.uv.new_timer())
+map({ "i", "n", "s" }, "<esc>", function()
+  if vim.fn.mode() == "n" then
+    if esc_timer:is_active() then
+      esc_timer:stop()
+      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    else
+      esc_timer:start(200, 0, function() end)
+    end
+  end
+  vim.cmd("noh")
+  return "<esc>"
+end, { expr = true, desc = "Escape and Clear hlsearch" })
 
 -- Put on new line
 map("n", "[p", "O<esc>p==^", { desc = "Put Indented Before Cursor (linewise)" })
@@ -73,8 +89,7 @@ map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
--- FIXME: disabled to prevent multicursor Q mapping conflict
--- map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 map("n", "<leader>-", "<C-w>s", { desc = "Split Window Below", remap = true })
 map("n", "<leader>|", "<C-w>v", { desc = "Split Window Right", remap = true })
 map("n", "<leader>wd", "<C-w>c", { desc = "Delete Window", remap = true })
