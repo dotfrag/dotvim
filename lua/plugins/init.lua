@@ -37,6 +37,7 @@ vim.pack.add({
   "https://github.com/nvim-zh/colorful-winsep.nvim",
   "https://github.com/okuuva/auto-save.nvim",
   "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+  "https://github.com/rafamadriz/friendly-snippets",
   "https://github.com/saghen/blink.lib",
   "https://github.com/sindrets/diffview.nvim",
   "https://github.com/stevearc/conform.nvim",
