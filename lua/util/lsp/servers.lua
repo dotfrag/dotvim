@@ -123,7 +123,7 @@ return {
   -- disable the oxfmt lsp server since we use conform for formatting
   oxfmt = { enabled = false },
 
-  taplo = {},
+  tombi = {},
 
   jsonls = {
     -- lazy-load schemastore when needed
