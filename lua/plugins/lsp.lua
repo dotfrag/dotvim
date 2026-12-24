@@ -6,7 +6,6 @@ local mason_packages = {
   "shfmt", -- bash
   "sql-formatter", -- sql
   "stylua", -- lua
-  vim.g.prettier_tool, -- html
 }
 
 -- vim.api.nvim_create_autocmd("LspAttach", {

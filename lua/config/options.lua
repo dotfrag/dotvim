@@ -4,7 +4,6 @@ vim.g.explorer = "snacks" -- neo-tree | snacks
 vim.g.folds = nil -- ufo | origami
 vim.g.pairs = "autopairs" -- minipairs | autopairs | blinkpairs
 vim.g.picker = "snacks" -- fzf | mini | snacks
-vim.g.prettier_tool = "prettierd" -- prettier | prettierd
 
 local o = vim.o
 
