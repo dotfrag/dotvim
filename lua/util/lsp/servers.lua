@@ -177,4 +177,6 @@ return {
   systemd_lsp = {},
 
   lemminx = {},
+
+  marksman = {},
 }
